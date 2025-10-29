@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CA Devendra Kumar — Chartered Accountant</title>
+
+  <!-- Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --nav:#1c2841;
+      --accent:#d4af37;
+      --muted:#6b7280;
+      --bg:#f9fafb;
+      --card:#ffffff;
+      --maxw:1100px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:var(--bg);
+      color:#111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.6;
+      scroll-behavior:smooth;
+    }
+
+    /* Header */
+    header{
+      position:fixed;
+      top:0;
+      left:0;
+      right:0;
+      background:var(--nav);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:18px 28px;
+      z-index:999;
+      box-shadow:0 2px 8px rgba(0,0,0,0.08);
+    }
+    .brand{font-weight:700; font-size:1.15rem; letter-spacing:0.2px}
+    nav{display:flex; gap:12px; align-items:center; flex-wrap:wrap}
+    nav a{
+      color:#fff;
+      text-decoration:none;
+      font-weight:500;
+      padding:8px 10px;
+      border-radius:6px;
+      transition:all .18s ease;
+    }
+    nav a:hover{background:rgba(255,255,255,0.06); color:var(--accent)}
+
+    /* container */
+    .container{max-width:var(--maxw); margin:120px auto 40px; padding:0 18px}
+
+    /* Hero */
+    .hero{
+      background:linear-gradient(180deg,#ffffff 0%, #eef2f6 100%);
+      border-radius:14px;
+      padding:48px 28px;
+      text-align:center;
+      box-shadow:0 6px 22px rgba(16,24,40,.06);
+    }
+    .hero h1{font-size:1.9rem; color:var(--nav); margin-bottom:10px; font-weight:700}
+    .hero p{max-width:900px; margin:0 auto 18px; color:var(--muted); font-size:1.02rem}
+    .hero .cta-row{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:16px}
+    .btn{
+      display:inline-block;
+      padding:12px 20px;
+      border-radius:8px;
+      font-weight:600;
+      cursor:pointer;
+      border:none;
+      text-decoration:none;
+    }
+    .btn-primary{background:var(--accent); color:var(--nav); box-shadow:0 6px 18px rgba(209,166,60,0.12)}
+    .btn-outline{background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.08)}
+
+    /* Sections */
+    section{margin-top:34px; padding:40px 0}
+    h2.section-title{color:var(--nav); text-align:center; font-size:1.6rem; margin-bottom:8px}
+    p.lead{color:var(--muted); text-align:center; margin:0 auto 26px; max-width:900px}
+
+    /* Cards grid */
+    .grid{display:grid; gap:20px; grid-template-columns:repeat( auto-fit, minmax(280px, 1fr) )}
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      padding:20px;
+      box-shadow:0 6px 18px rgba(16,24,40,0.04);
+    }
+    .card h3{margin:0 0 10px; color:var(--nav); font-size:1.05rem}
+    .card p{color:var(--muted); font-size:0.95rem; margin:0}
+
+    /* Experience timeline style */
+    .timeline{display:flex; flex-direction:column; gap:18px}
+    .exp-item{display:flex; gap:16px; align-items:flex-start}
+    .exp-date{min-width:110px; color:var(--muted); font-weight:600}
+    .exp-body{flex:1}
+    .exp-body h4{margin:0 0 6px; color:var(--nav); font-size:1.03rem}
+    .exp-body ul{margin:6px 0 0 18px; color:var(--muted)}
+
+    /* Projects */
+    .project-title{font-weight:600; color:var(--nav); margin-bottom:8px}
+    .project-desc{color:var(--muted); margin-bottom:8px}
+
+    /* Skills & Tools */
+    .skills{display:flex; gap:10px; flex-wrap:wrap}
+    .chip{background:#f3f4f6; color:var(--nav); padding:8px 10px; border-radius:999px; font-weight:600; font-size:.9rem}
+
+    /* Contact form */
+    .contact-wrap{max-width:720px; margin:0 auto}
+    form{display:grid; gap:12px}
+    input, textarea{
+      width:100%;
+      padding:12px 14px;
+      border-radius:8px;
+      border:1px solid #e6e9ee;
+      font-size:1rem;
+      resize:vertical;
+    }
+    .submit{background:var(--nav); color:#fff; border-radius:8px; padding:12px 16px; font-weight:600; cursor:pointer; border:none}
+    .submit:hover{background:var(--accent); color:var(--nav)}
+
+    /* footer */
+    footer{padding:28px 0; text-align:center; color:#fff; background:var(--nav); margin-top:24px}
+
+    /* Floating WA */
+    .wa{
+      position:fixed; right:18px; bottom:18px;
+      background:#25D366; color:white; border-radius:50%;
+      width:56px; height:56px; display:flex; align-items:center; justify-content:center;
+      box-shadow:0 8px 28px rgba(37,211,102,0.18); z-index:999;
+      text-decoration:none; font-weight:700;
+    }
+
+    /* Responsive adjustments */
+    @media(max-width:880px){
+      header{padding:14px 16px}
+      .container{margin-top:110px}
+      .hero{padding:28px 18px}
+      .hero h1{font-size:1.5rem}
+    }
+
+    @media(max-width:520px){
+      .exp-item{flex-direction:column}
+      .exp-date{min-width:0}
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="brand">CA Devendra Kumar</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#profile">Profile</a>
+      <a href="#services">Services</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="btn btn-primary" style="margin-left:8px; padding:8px 12px; font-size:0.95rem">Book Consultation</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- HERO / HOME -->
+    <section id="home" class="hero" aria-label="home">
+      <h1>Qualified Chartered Accountant — 24+ Years’ Experience</h1>
+      <p>
+        I help manufacturers, service providers and medium enterprises resolve complex taxation & audit issues,
+        streamline accounting & MIS, and implement robust internal controls that protect value and improve decisions.
+        Practical, audit-hardened expertise across GST, income tax, statutory audits and finance operations.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contact">Request Consultation</a>
+        <a class="btn" style="background:#fff; border:1px solid #e6e9ee; color:var(--nav)" href="Resume_Devendra_Kumar_Oct25.doc" download>Download Resume</a>
+        <a class="btn" style="background:transparent; color:var(--nav); border:1px dashed #cfd6de" href="mailto:cadkpunasiya@gmail.com">Email: cadkpunasiya@gmail.com</a>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="profile" aria-label="profile">
+      <h2 class="section-title">Profile Snapshot</h2>
+      <p class="lead">
+        CA Devendra Kumar (DOB: 13 July 1978) is a Chartered Accountant with 24+ years of progressive experience in
+        Accounts, Finance, Taxation and Auditing. With 12+ years post-qualification exposure, Devendra blends technical
+        mastery of indirect & direct tax laws with hands-on financial management for manufacturing and infrastructure sectors.
+      </p>
+
+      <div class="grid" style="margin-top:18px">
+        <div class="card">
+          <h3>What I deliver</h3>
+          <p>
+            — Full-cycle GST & income tax compliance, filing, reconciliation and appeal management.<br>
+            — Accurate statutory & tax audit handling, coordination with auditors and regulatory responses.<br>
+            — MIS, budget & cash-flow planning to help management take faster, data-backed decisions.<br>
+            — Cost-control, pricing and fund-utilization strategies for better margins.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Tools & Technologies</h3>
+          <p>
+            Experienced with SAP, Tally and strong MS Office skills (Excel modelling, pivot reports). Comfortable with
+            e-invoicing and e-way bill workflows, ITC reconciliation and GSTR-9/GSTR-9C finalisation.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Core Competencies</h3>
+          <p>
+            MIS Reporting • Financial Reporting & Audits • Taxation & Project Reports • Accounts Payable/Receivable • Pricing & Cost Control
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" aria-label="services">
+      <h2 class="section-title">Services — How I can help you</h2>
+      <p class="lead">Structured compliance and pragmatic advisory services tailored to manufacturing, automotive suppliers and mid-market corporates.</p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Taxation & GST Advisory</h3>
+          <p>
+            End-to-end GST services including GSTR-1, 2A/2B reconciliation, GSTR-3B, GSTR-7, ITC-04, e-invoicing consultancy and e-way bill management.
+            I finalise annual returns (GSTR-9/GSTR-9C) with detailed ITC reconciliation, draft replies for show-cause notices, and represent clients before tax authorities and appeals.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Direct Tax & TDS Management</h3>
+          <p>
+            TDS reconciliation, accurate deduction checks and timely returns. I prepare quarterly tax projections, advise on advance tax planning,
+            co-ordinate scrutiny replies and liaise with consultants/assessing officers to limit exposures.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Statutory & Tax Audit Support</h3>
+          <p>
+            Preparation of statutory financial statements, supporting audit schedules, bank & balance confirmations,
+            and smooth coordination with statutory and tax auditors. Ensure compliance with accounting standards and disclosure norms.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>MIS, Budgeting & Financial Consulting</h3>
+          <p>
+            Design and delivery of MIS dashboards, variance analysis, cash flow forecasting and project finance documents.
+            I work alongside production, quality and dispatch teams to align finance with operational KPIs — reducing cost leakage and improving margin visibility.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" aria-label="experience">
+      <h2 class="section-title">Professional Experience</h2>
+      <p class="lead">Selected roles where I led finance, tax and audit workstreams with measurable outcomes.</p>
+
+      <div class="timeline">
+        <div class="card exp-item">
+          <div class="exp-date">Apr 2024 – Jul 2025</div>
+          <div class="exp-body">
+            <h4>Anant Steel (India) Pvt. Ltd. — Finance Head (Full-time consultant)</h4>
+            <p class="project-desc">Reporting to Director/MD — Managed finance functions for a steel & metal products manufacturer.</p>
+            <ul>
+              <li>Led full-cycle GST compliance and monthly tax payments; managed GSTR-9/9C and ITC reconciliations.</li>
+              <li>Prepared monthly financial statements, cash flow reports and operational MIS for management review.</li>
+              <li>Coordinated statutory audits and implemented internal controls to tighten reconciliations and receivable timelines.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card exp-item">
+          <div class="exp-date">Nov 2021 – Mar 2024</div>
+          <div class="exp-body">
+            <h4>Belmaks Metal (India) Pvt. Ltd. — Regional Finance Head</h4>
+            <p class="project-desc">Reporting to MD — Tier-1 auto component manufacturer (sheet metal fabrication & assemblies).</p>
+            <ul>
+              <li>Handled taxation, audit readiness, TDS & statutory compliance for manufacturing operations at Pithampur & Bhopal units.</li>
+              <li>Introduced improved MIS for daily revenue & production monitoring with variance analysis to management.</li>
+              <li>Supported strategic decisions including land/machinery acquisition while ensuring financial feasibility and compliance.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card exp-item">
+          <div class="exp-date">Earlier Roles</div>
+          <div class="exp-body">
+            <h4>CA Firms & Industry (1996 – 2021)</h4>
+            <p class="project-desc">Articleship and early career across CA firms & distribution business.</p>
+            <ul>
+              <li>Articleship at V. Khandelwal & Co; Sales tax specialist at Ramesh S. Shah & Co.; Managed accounts for Perfect Distributors.</li>
+              <li>Hands-on experience in VAT returns/appeals, sales tax assessments and on-ground finance operations for SMEs.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" aria-label="projects">
+      <h2 class="section-title">Major Projects & Key Wins</h2>
+      <p class="lead">Representative projects and litigation/resolution outcomes handled successfully.</p>
+
+      <div class="grid">
+        <div class="card">
+          <div class="project-title">DMIC Vikram Udyogpuri Ltd. (MPIDCL Subsidiary)</div>
+          <p class="project-desc">Consultant — end-to-end verification of accounting and payment processes, supporting GST, Income Tax and CAG audit responses with timely replies to major audit qualifications.</p>
+        </div>
+
+        <div class="card">
+          <div class="project-title">Tata Precision Industries — MP Entry Tax Appeal (May 2012)</div>
+          <p class="project-desc">Successfully handled wrongful entry tax levies on job worker operations in Dewas — achieved favorable resolution through technical documentation and representation.</p>
+        </div>
+
+        <div class="card">
+          <div class="project-title">R.L. Steels & Energy Ltd. — First GST Appeal on E-Way Bill (June 2018)</div>
+          <p class="project-desc">Managed a GST appeal relating to mismatched Part-B details of E-way bills for steel manufacturing. The matter involved technical reconciliation and precedent-setting arguments.</p>
+        </div>
+
+        <div class="card">
+          <div class="project-title">Citelum India Pvt. Ltd. (EDF Subsidiary)</div>
+          <p class="project-desc">VAT/returns & appeals consultancy for street lighting and AMC contracts — handled assessments and represented the client during hearings in Indore.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS / EDUCATION -->
+    <section id="skills" aria-label="skills">
+      <h2 class="section-title">Skills, Education & Credentials</h2>
+      <p class="lead">A blend of technical qualifications, domain experience and practical execution capability.</p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Professional Qualifications</h3>
+          <p>
+            • CA Final — ICAI (May 2013)<br>
+            • CA PE-II — ICAI (Nov 2007)<br>
+            • M.Com (Tax) — Devi Ahilya University (2000)<br>
+            • B.Com — Devi Ahilya University (1998)
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Skills & Tools</h3>
+          <div class="skills" style="margin-top:10px">
+            <div class="chip">GST / Indirect Tax</div>
+            <div class="chip">Income Tax & TDS</div>
+            <div class="chip">Statutory Audit</div>
+            <div class="chip">MIS & Budgeting</div>
+            <div class="chip">SAP</div>
+            <div class="chip">Tally</div>
+            <div class="chip">Excel Modelling</div>
+            <div class="chip">E-Invoicing / E-Way Bill</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-label="contact">
+      <h2 class="section-title">Contact — Let's Talk</h2>
+      <p class="lead">If you need a dependable CA who understands manufacturing, project accounting and taxation nuances — reach out for a short call or structured consultation.</p>
+
+      <div class="contact-wrap card" style="text-align:left">
+        <strong style="color:var(--nav)">Direct Contact</strong>
+        <p style="margin:6px 0 12px; color:var(--muted)">Phone: <a href="tel:+919826913778" style="color:var(--nav); text-decoration:none">+91 98269 13778</a> &nbsp;|&nbsp; Email: <a href="mailto:cadkpunasiya@gmail.com" style="color:var(--nav)">cadkpunasiya@gmail.com</a></p>
+
+        <form id="contactForm" onsubmit="return sendMail();">
+          <input type="text" id="name" placeholder="Your name" required>
+          <input type="email" id="email" placeholder="Your email" required>
+          <input type="tel" id="phone" placeholder="Your phone (optional)">
+          <textarea id="message" rows="5" placeholder="Brief message / what you need" required></textarea>
+          <button type="submit" class="submit">Send Message</button>
+        </form>
+
+        <p style="color:var(--muted); font-size:.95rem; margin-top:10px">
+          Or email directly at <a href="mailto:cadkpunasiya@gmail.com" style="color:var(--nav)">cadkpunasiya@gmail.com</a>. I generally respond within 24–48 hours.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    &copy; 2025 CA Devendra Kumar — Chartered Accountant • Indore, Madhya Pradesh
+  </footer>
+
+  <!-- WhatsApp quick chat -->
+  <a class="wa" href="https://wa.me/919826913778" target="_blank" title="Message on WhatsApp" aria-label="WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20.5 3.5C18.7 1.7 16 1 13.4 1 6.9 1 2 6.4 2 12.4c0 2 0.5 3.8 1.6 5.5L1 23l5.4-1.5c1.6 0.9 3.5 1.4 5.6 1.4 6.3 0 10.9-5.4 10.9-11.9 0-2.8-1.1-5.2-3.4-7.1z" fill="#fff" opacity="0.12"/>
+      <path d="M17.5 14.9c-0.3-0.1-1.7-0.8-2-0.9-0.3-0.1-0.5-0.1-0.8 0.1s-0.8 0.9-1 1.1c-0.1 0.1-0.3 0.2-0.6 0.1-0.4-0.1-1.6-0.6-3-1.9-1.1-1.1-1.9-2.5-2-3-0.1-0.4 0-0.5 0.1-0.6 0.1-0.1 0.3-0.2 0.4-0.4 0.1-0.1 0.2-0.3 0.3-0.5 0.1-0.2 0.1-0.4 0-0.6-0.1-0.1-0.8-1.8-1.1-2.5-0.3-0.7-0.6-0.6-0.8-0.6H7.6C7.3 4.7 6.6 4.7 6 4.8c-0.6 0.1-1 0.6-1.3 1.3-0.4 0.7-1.7 3.2-1.7 7.1 0 3.9 4 8.2 9 9.1 5 0.9 8-2.6 8-6.6 0-1.8-0.9-3.3-2-4.6-0.5-0.6-1-0.9-1.4-1z" fill="#fff"/>
+    </svg>
+  </a>
+
+  <script>
+    /**
+     * Compose a mailto link from form fields.
+     * If the user's client supports mailto, it opens default mail client.
+     * This is a simple lightweight approach (no backend).
+     */
+    function sendMail(){
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if(!name || !email || !message){
+        alert('Please fill required fields.');
+        return false;
+      }
+
+      const subject = encodeURIComponent('Website enquiry from ' + name);
+      const body = encodeURIComponent(
+        'Name: ' + name + '\\n' +
+        'Email: ' + email + '\\n' +
+        (phone ? ('Phone: ' + phone + '\\n') : '') +
+        '\\nMessage:\\n' + message + '\\n\\n' +
+        '--- Sent from portfolio website.'
+      );
+
+      // prefer mailto
+      window.location.href = 'mailto:cadkpunasiya@gmail.com?subject=' + subject + '&body=' + body;
+      return false; // prevent actual form submit
+    }
+  </script>
+</body>
+</html>
